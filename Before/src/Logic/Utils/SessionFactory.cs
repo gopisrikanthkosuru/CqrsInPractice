@@ -7,6 +7,7 @@ using FluentNHibernate.Conventions.Helpers;
 using FluentNHibernate.Conventions.Instances;
 using FluentNHibernate.Mapping;
 using NHibernate;
+using NHibernate.Driver;
 
 namespace Logic.Utils
 {
@@ -27,7 +28,9 @@ namespace Logic.Utils
         private static ISessionFactory BuildSessionFactory(string connectionString)
         {
             FluentConfiguration configuration = Fluently.Configure()
-                .Database(MsSqlConfiguration.MsSql2012.ConnectionString(connectionString))
+                .Database(MsSqlConfiguration.MsSql2012
+                    .Driver<MicrosoftDataSqlClientDriver>()
+                    .ConnectionString(connectionString))
                 .Mappings(m => m.FluentMappings
                     .AddFromAssembly(Assembly.GetExecutingAssembly())
                     .Conventions.Add(
